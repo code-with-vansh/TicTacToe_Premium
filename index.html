@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe — Premium Edition</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Floating gold particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <header>
+      <div class="header-inner">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="13" y1="2" x2="13" y2="38" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="27" y1="2" x2="27" y2="38" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="2" y1="13" x2="38" y2="13" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="2" y1="27" x2="38" y2="27" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="hg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFD700"/>
+                <stop offset="100%" stop-color="#8B6914"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="title-block">
+          <h1 class="game-title">Tic Tac Toe</h1>
+          <p class="game-subtitle">Premium Edition • AI Enabled</p>
+        </div>
+        <div class="turn-badge" id="turnBadge">
+          <span class="turn-label">Developed by</span>
+          <span class="turn-name">Vansh Chauhan</span>
+          <span id="turnName" style="display:none"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════════ MAIN ═══════════════ -->
+    <main id="mainArea">
+
+      <!-- ① MOBILE PLAYER CARDS — always on top -->
+      <div class="mobile-players" id="mobilePlayers">
+        <div class="mobile-card" id="mCard1">
+          <div class="mobile-tool-icon"><img src="images/circle.svg" alt="○" /></div>
+          <input class="mobile-name-input" id="mName1" value="Player 1" autocomplete="off" />
+          <div class="mobile-active-dot" id="mDot1"></div>
+        </div>
+        <div class="mobile-card" id="mCard2">
+          <div class="mobile-tool-icon"><img src="images/cross.svg" alt="✕" /></div>
+          <input class="mobile-name-input" id="mName2" value="Player 2" autocomplete="off" />
+          <div class="mobile-active-dot" id="mDot2"></div>
+        </div>
+      </div>
+
+      <!-- ② BOARD — centered in remaining space -->
+      <section class="board-section">
+        <div class="board-glow"></div>
+        <div class="gameContainer" id="gameContainer">
+          <div class="row">
+            <div class="box" id="b0"><div class="box-inner"><img class="boxTool" src="images/circle.svg" alt="" /></div></div>
+            <div class="box" id="b1"><div class="box-inner"><img class="boxTool" src="images/circle.svg" alt="" /></div></div>
+            <div class="box" id="b2"><div class="box-inner"><img class="boxTool" src="images/circle.svg" alt="" /></div></div>
+          </div>
+          <div class="row">
+            <div class="box" id="b3"><div class="box-inner"><img class="boxTool" src="images/cross.svg" alt="" /></div></div>
+            <div class="box" id="b4"><div class="box-inner"><img class="boxTool" src="images/circle.svg" alt="" /></div></div>
+            <div class="box" id="b5"><div class="box-inner"><img class="boxTool" src="images/cross.svg" alt="" /></div></div>
+          </div>
+          <div class="row">
+            <div class="box" id="b6"><div class="box-inner"><img class="boxTool" src="images/cross.svg" alt="" /></div></div>
+            <div class="box" id="b7"><div class="box-inner"><img class="boxTool" src="images/circle.svg" alt="" /></div></div>
+            <div class="box" id="b8"><div class="box-inner"><img class="boxTool" src="images/cross.svg" alt="" /></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ DESKTOP PLAYER CARDS — right column on desktop only -->
+      <section class="players-section" id="playersSection">
+        <!-- Player 1 Card -->
+        <div class="player-card" id="card1">
+          <div class="card-topbar">
+            <span class="card-label">Player 1</span>
+            <div class="card-tool-badge p1-badge">
+              <img src="images/circle.svg" alt="○" class="badge-icon" /> Circle
+            </div>
+            <button class="edit-btn" id="editBtn1" title="Edit player 1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="player-avatar" id="avatar1">
+              <svg class="avatar-ph" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="30" r="18" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M10 72 Q10 50 40 50 Q70 50 70 72" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              </svg>
+            </div>
+            <div class="player-fields" id="fields1">
+              <input class="gold-input" id="p1Name" placeholder="Enter name…" value="" autocomplete="off" />
+              <select class="gold-select" id="p1Gender">
+                <option value="">Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div class="player-info-locked" id="locked1" style="display: none">
+              <div class="locked-name" id="lockedName1">Player 1</div>
+              <div class="locked-gender" id="lockedGender1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VS -->
+        <div class="vs-divider">
+          <div class="vs-line"></div>
+          <span class="vs-text">VS</span>
+          <div class="vs-line"></div>
+        </div>
+
+        <!-- Player 2 Card -->
+        <div class="player-card" id="card2">
+          <div class="card-topbar">
+            <span class="card-label">Player 2</span>
+            <div class="card-tool-badge p2-badge">
+              <img src="images/cross.svg" alt="✕" class="badge-icon" /> Cross
+            </div>
+            <button class="edit-btn" id="editBtn2" title="Edit player 2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="player-avatar" id="avatar2">
+              <svg class="avatar-ph" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="30" r="18" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M10 72 Q10 50 40 50 Q70 50 70 72" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+              </svg>
+            </div>
+            <div class="player-fields" id="fields2">
+              <input class="gold-input" id="p2Name" placeholder="Enter name…" autocomplete="off" />
+              <select class="gold-select" id="p2Gender">
+                <option value="">Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div class="player-info-locked" id="locked2" style="display: none">
+              <div class="locked-name" id="lockedName2">Player 2</div>
+              <div class="locked-gender" id="lockedGender2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ④ PLAY BUTTONS — bottom on mobile, below board on desktop -->
+      <div class="start-buttons" id="startButtons">
+        <button class="btn-play-now" id="btnPlayNow">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5,3 19,12 5,21" />
+          </svg>
+          Play Now
+        </button>
+        <button class="btn-play-ai" id="btnPlayAI">
+          Play with AI
+        </button>
+      </div>
+
+    </main>
+
+    <!-- ═══════════════ RESULT OVERLAY ═══════════════ -->
+    <div class="overlay" id="overlay">
+      <div class="overlay-glow"></div>
+      <div class="overlay-card">
+        <div class="spin-ring"></div>
+        <div class="overlay-sparks">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <img class="result-img" id="resultImg" src="images/trophy.png" alt="Result" />
+        <div class="result-label" id="resultLabel">Winner!</div>
+        <div class="result-name" id="resultName">—</div>
+        <div class="overlay-btns">
+          <button class="btn-gold" id="btnPlayAgain">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.5 15a9 9 0 1 1-2-8L23 10" />
+            </svg>
+            Play Again
+          </button>
+          <button class="btn-outline" id="btnReset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.5 15a9 9 0 1 0 2-8L1 10" />
+            </svg>
+            New Game
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
